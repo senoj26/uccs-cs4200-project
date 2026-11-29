@@ -10,12 +10,14 @@ main:
         la   sp, stack_top
         andi sp, sp, -16     # keep stack aligned to 16 bytes
         la   a0, test_array
-        li   a1, 2
-        li   a2, 3
+        xor  a1, a1, a1 # clear a1
+        ori  a1, 2 # set a1 = nrow = 2
+        xor  a2, a2, a2 # set a2 = ncol = 3
+        ori  a2, 3
         la   a3, sum
 benchmark_start:
-        ebreak
-        jal  ra, sum_columns
+        ebreak # lets us read the address of sum from a3
+        jal  ra, sum_columns # call sum_columns
 benchmark_end:
         ebreak
 halt:
@@ -24,9 +26,10 @@ halt:
 # do_add(a0, a1) -> a0: low 32-bit sum, a1: unsigned carry-out (0/1).
 # Caller-saved: t0-t2, a0-a1. No signed-overflow interpretation.
 # adder is retained as an alias for the original entry point.
+# Implemented as an iterative carry-propogation adder
 do_add:
 adder:
-        xor  t0, t0, t0
+        xor  t0, t0, t0 # clear t0 by xoring with itself.  Can't use li since it aliases to addi
 adder_loop:
         beq  a1, x0, adder_done
         and  t1, a0, a1

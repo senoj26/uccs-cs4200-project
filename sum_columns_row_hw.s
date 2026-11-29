@@ -14,8 +14,8 @@ main:
         li   a2, 3
         la   a3, sum
 benchmark_start:
-        ebreak
-        jal  ra, sum_columns
+        ebreak # lets us read &sum from a3
+        jal  ra, sum_columns # call sum_columns
 benchmark_end:
         ebreak
 halt:
