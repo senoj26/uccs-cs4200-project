@@ -8,6 +8,7 @@
 .globl main
 main:
         la   sp, stack_top
+        andi sp, sp, -16     # keep stack aligned to 16 bytes
         la   a0, test_array
         li   a1, 2
         li   a2, 3
@@ -130,13 +131,10 @@ sum_columns_finish:
         jr   ra # return
 
 .data
-.align 4
 test_array:
         .word 0, 1, 2, 1, 2, 3
-.align 4
 sum:
         .space 12
-.align 4
 stack:
         .space 4096
 stack_top:
